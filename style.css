@@ -182,7 +182,7 @@ h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: v
 .tree-legend .dot.prune { background: #dc2626; } .tree-legend .dot.leaf { background: #16a34a; } .tree-legend .dot.best { background: var(--accent); }
 .sched-demo .info { min-height: 3.2em; font-size: 14.5px; margin: 0 0 10px; }
 .sched-demo .info .ok { color: #16a34a; } .sched-demo .info .bad { color: #dc2626; }
-.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
 .cal .dow { font-size: 12px; color: var(--muted); text-align: center; }
 .cal .day { border: 1px solid var(--border); border-radius: 6px; min-height: 44px; padding: 3px 5px; font-size: 11px; display: flex; flex-direction: column; justify-content: space-between; color: var(--muted); }
 .cal .day span { text-align: right; }
