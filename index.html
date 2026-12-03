@@ -53,6 +53,34 @@
   <div><b>GCP</b><span lang="sr">praksa u Devoteamu</span><span lang="en">internship at Devoteam</span></div>
 </section>
 
+<!-- ============ QR FROM SCRATCH ============ -->
+<section class="wrap section">
+  <h2><span lang="sr">QR kod, napisan od nule</span><span lang="en">A QR code, written from scratch</span></h2>
+  <div id="qr-demo" class="qr-demo">
+    <div class="qr-left">
+      <div class="qr-frame"><canvas aria-label="QR kod sa vizitkartom / QR code with a contact card"></canvas></div>
+      <p class="qr-hover"></p>
+      <button class="btn qr-replay" type="button"><span lang="sr">↻ Ponovi</span><span lang="en">↻ Replay</span></button>
+    </div>
+    <div class="qr-right">
+      <p class="qr-intro">
+        <span lang="sr">Za fakture studija napisao sam generator NBS IPS QR koda bez ikakve biblioteke. Ovde isti generator, prebačen u JavaScript, crta moju vizitkartu korak po korak. <strong>Skeniraj ga telefonom</strong> i dobićeš kontakt.</span>
+        <span lang="en">For the studio's invoices I wrote an NBS IPS QR generator without any library. Here the same generator, ported to JavaScript, draws my contact card step by step. <strong>Scan it with your phone</strong> to get my contact.</span>
+      </p>
+      <ol class="qr-steps">
+        <li><b>Finder</b> — <span lang="sr">tri kvadrata u uglovima, po njima kamera nalazi kod i njegov ugao.</span><span lang="en">three corner squares the camera uses to find the code and its rotation.</span></li>
+        <li><b>Timing</b> — <span lang="sr">linije naizmeničnih modula, iz njih se čita veličina jednog modula.</span><span lang="en">lines of alternating modules that give the size of one module.</span></li>
+        <li><b>Alignment</b> — <span lang="sr">manji kvadrati koji ispravljaju krivljenje kad se slika iskosa.</span><span lang="en">smaller squares that correct distortion when shot at an angle.</span></li>
+        <li><b>Format &amp; <span lang="sr">verzija</span><span lang="en">version</span></b> — <span lang="sr">rezervisana mesta za nivo ispravke grešaka, masku i verziju (<span data-fill="version"></span>, <span data-fill="size"></span> modula).</span><span lang="en">reserved areas for error-correction level, mask and version (<span data-fill="version"></span>, <span data-fill="size"></span> modules).</span></li>
+        <li><b><span lang="sr">Podaci</span><span lang="en">Data</span></b> — <span lang="sr"><span data-fill="bytes"></span> bajtova vizitkarte <i class="sw sw-data"></i> i Reed–Solomon bajtovi za ispravku grešaka <i class="sw sw-ecc"></i>, upisani cik-cak odozdo nagore.</span><span lang="en"><span data-fill="bytes"></span> bytes of the contact card <i class="sw sw-data"></i> plus Reed–Solomon error-correction bytes <i class="sw sw-ecc"></i>, placed in a zig-zag from the bottom up.</span></li>
+        <li><b><span lang="sr">Maska</span><span lang="en">Mask</span></b> — <span lang="sr">isprobam svih 8 maski i biram onu sa najmanjom kaznom (najmanje velikih površina iste boje).</span><span lang="en">try all 8 masks and keep the one with the lowest penalty (fewest large same-colour areas).</span>
+          <div class="qr-masks"></div></li>
+        <li><b><span lang="sr">Gotovo</span><span lang="en">Done</span></b> — <span lang="sr">skeniraj i sačuvaj kontakt.</span><span lang="en">scan it and save the contact.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
 <!-- ============ PROJECTS ============ -->
 <section id="projekti" class="wrap section">
   <h2><span lang="sr">Projekti</span><span lang="en">Projects</span></h2>
@@ -106,6 +134,31 @@
       <span lang="sr">Takođe: JWT prijava, potvrda mejla, rate limiting, rad bez naloga (gost) sa uvozom podataka pri registraciji, štampa rasporeda, admin metrika.</span>
       <span lang="en">Also: JWT auth, email confirmation, rate limiting, guest mode with data import on sign-up, printable schedule, admin metrics.</span>
     </p>
+    <div id="sched-demo" class="sched-demo">
+      <h4><span lang="sr">Probaj algoritam uživo</span><span lang="en">Try the algorithm live</span></h4>
+      <p class="demo-note">
+        <span lang="sr">Pojednostavljena verzija pretrage iz aplikacije. Za svaki predmet branch &amp; bound bira <b>raniji rok</b>, <b>kasniji rok</b> ili <b>izbacivanje</b> i odseca grane koje ne mogu da uspeju ili ne mogu biti bolje od već nađenog rešenja. Cilj: izgubiti što manje ESPB, pa polagati što ranije.</span>
+        <span lang="en">A simplified version of the app's search. For each subject, branch &amp; bound picks the <b>earlier date</b>, the <b>later date</b> or <b>dropping it</b>, and prunes branches that cannot work or cannot beat the best solution so far. Goal: lose as few ECTS credits as possible, then take exams as early as possible.</span>
+      </p>
+      <ul class="subjects"></ul>
+      <div class="tree-wrap"><svg class="tree" role="img" aria-label="Search tree"></svg></div>
+      <p class="tree-legend">
+        <span><i class="dot ok"></i><span lang="sr">obiđen</span><span lang="en">visited</span></span>
+        <span><i class="dot prune"></i><span lang="sr">odsečen</span><span lang="en">pruned</span></span>
+        <span><i class="dot leaf"></i><span lang="sr">rešenje</span><span lang="en">solution</span></span>
+        <span><i class="dot best"></i><span lang="sr">najbolje</span><span lang="en">best</span></span>
+        <span class="muted"><span lang="sr">grane: raniji rok · kasniji rok · izbaci</span><span lang="en">branches: earlier · later · drop</span></span>
+      </p>
+      <p class="info"></p>
+      <div class="cal"></div>
+      <div class="demo-bar">
+        <button class="btn primary play" type="button"></button>
+        <button class="btn step" type="button"><span lang="sr">Korak</span><span lang="en">Step</span></button>
+        <button class="btn new" type="button"><span lang="sr">Nasumičan primer</span><span lang="en">Random example</span></button>
+        <span class="stats-line"></span>
+      </div>
+    </div>
+
     <ul class="tags">
       <li>C#</li><li>ASP.NET Core 8</li><li>EF Core</li><li>PostgreSQL</li><li>React</li><li>TypeScript</li><li>Docker</li><li>Terraform</li><li>GitHub Actions</li><li>Oracle Cloud</li><li>xUnit</li>
     </ul>
@@ -260,5 +313,9 @@
 <footer class="wrap footer">© 2026 Nikola Smoljanović · Sremska Mitrovica</footer>
 
 <script src="script.js"></script>
+<script src="js/qr.js"></script>
+<script src="js/qr-demo.js"></script>
+<script src="js/sched-core.js"></script>
+<script src="js/sched-demo.js"></script>
 </body>
 </html>

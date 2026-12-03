@@ -8,6 +8,7 @@
     root.lang = lang;
     btn.textContent = lang === 'sr' ? 'EN' : 'SR';
     try { localStorage.setItem('lang', lang); } catch (e) {}
+    document.dispatchEvent(new Event('langchange'));
   }
 
   let saved = null;
