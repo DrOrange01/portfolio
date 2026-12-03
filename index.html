@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="sr" data-lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nikola Smoljanović — Software Developer</title>
+<meta name="description" content="Nikola Smoljanović — junior software developer (.NET, React, TypeScript). Projekti: Raspored ispita, poslovni sistem za foto studio, Google Cloud praksa u Devoteamu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a href="#top" class="logo">NS<span>.</span></a>
+    <nav>
+      <a href="#projekti"><span lang="sr">Projekti</span><span lang="en">Projects</span></a>
+      <a href="#iskustvo"><span lang="sr">Iskustvo</span><span lang="en">Experience</span></a>
+      <a href="#vestine"><span lang="sr">Veštine</span><span lang="en">Skills</span></a>
+      <a href="#kontakt"><span lang="sr">Kontakt</span><span lang="en">Contact</span></a>
+    </nav>
+    <button id="lang" class="lang-btn" aria-label="Promeni jezik / Change language">EN</button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero wrap">
+  <img src="img/nikola.jpg" alt="Nikola Smoljanović" class="avatar" onerror="this.remove()">
+  <div>
+    <p class="eyebrow mono">Junior Software Developer · .NET · React · TypeScript</p>
+    <h1>Nikola Smoljanović</h1>
+    <p class="lead">
+      <span lang="sr">Apsolvent primenjenog softverskog inženjerstva na FTN-u u Novom Sadu. Pravim aplikacije od baze do servera: dve sam samostalno razvio i pustio u produkciju, i <strong>ljudi ih svakodnevno koriste</strong>.</span>
+      <span lang="en">Final-year Applied Software Engineering student at the Faculty of Technical Sciences, Novi Sad. I build applications end to end, from the database to the server: two of them I developed and shipped on my own, and <strong>people use them every day</strong>.</span>
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="#projekti"><span lang="sr">Pogledaj projekte</span><span lang="en">See projects</span></a>
+      <a class="btn" href="https://github.com/DrOrange01" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/nikola-smoljanovic-ba725a200/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="mailto:20nikola01s@gmail.com">Email</a>
+    </div>
+  </div>
+</section>
+
+<section class="stats wrap">
+  <div><b>2</b><span lang="sr">aplikacije u produkciji</span><span lang="en">apps in production</span></div>
+  <div><b>3</b><span lang="sr">sajta / klijenta</span><span lang="en">client websites</span></div>
+  <div><b>CI/CD</b><span lang="sr">automatski deploy sa rollback-om</span><span lang="en">automated deploy with rollback</span></div>
+  <div><b>GCP</b><span lang="sr">praksa u Devoteamu</span><span lang="en">internship at Devoteam</span></div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projekti" class="wrap section">
+  <h2><span lang="sr">Projekti</span><span lang="en">Projects</span></h2>
+
+  <!-- Project 1: Exam scheduler -->
+  <article class="project">
+    <div class="project-head">
+      <div>
+        <h3><span lang="sr">Raspored ispita</span><span lang="en">Exam Scheduler</span></h3>
+        <p class="sub">
+          <span lang="sr">Samostalni projekat · dizajn, razvoj i deploy</span>
+          <span lang="en">Solo project · design, development and deployment</span>
+        </p>
+      </div>
+      <div class="links">
+        <a href="https://rasporedispita.duckdns.org/" target="_blank" rel="noopener">Live ↗</a>
+        <a href="https://github.com/DrOrange01/ExamScheduler" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+
+    <div class="shots">
+      <figure class="shot"><img src="img/raspored-2.png" alt="Raspored ispita — tri varijante rasporeda koje nudi algoritam" loading="lazy" onerror="this.parentElement.remove()"></figure>
+      <figure class="shot"><img src="img/raspored-1.png" alt="Raspored ispita — kalendar sa dnevnim planom učenja" loading="lazy" onerror="this.parentElement.remove()"></figure>
+    </div>
+
+    <p>
+      <span lang="sr">Student unese predmete, ESPB i ispitne rokove, a aplikacija izabere u kom roku da polaže koji ispit i napravi <strong>dnevni plan učenja</strong> do svakog ispita. Kad nije moguće položiti sve, predlaže više varijanti i bira šta izbaciti tako da se izgubi najmanje ESPB po uloženom danu učenja.</span>
+      <span lang="en">A student enters subjects, ECTS credits and exam periods; the app decides which exam to take in which period and builds a <strong>day-by-day study plan</strong> leading up to each exam. When not everything fits, it offers several variants and chooses what to drop so the fewest credits are lost per day of studying.</span>
+    </p>
+
+    <div class="cols">
+      <div>
+        <h4><span lang="sr">Algoritam</span><span lang="en">Algorithm</span></h4>
+        <ul>
+          <li><span lang="sr">Branch &amp; bound pretraga izbora ispita + uparivanje u grafu za raspodelu dana učenja</span><span lang="en">Branch &amp; bound search over exam choices + graph matching to allocate study days</span></li>
+          <li><span lang="sr">Zaključani termini, blokirani periodi (putovanje, posao), varijante „ranije / kasnije“</span><span lang="en">Locked exam dates, blocked periods (travel, work), “earlier vs. later” variants</span></li>
+          <li><span lang="sr">Randomizovani testovi koji porede rezultat sa iscrpnom pretragom na hiljadama slučajeva (xUnit)</span><span lang="en">Randomized tests that compare results against exhaustive search on thousands of cases (xUnit)</span></li>
+        </ul>
+      </div>
+      <div>
+        <h4><span lang="sr">Infrastruktura</span><span lang="en">Infrastructure</span></h4>
+        <ul>
+          <li><span lang="sr">Oracle Cloud (Always Free) VM opisana u <strong>Terraformu</strong>; besplatan domen preko DuckDNS-a</span><span lang="en">Oracle Cloud (Always Free) VM defined in <strong>Terraform</strong>; free domain via DuckDNS</span></li>
+          <li><span lang="sr">Docker Compose: PostgreSQL + .NET API + Caddy (automatski HTTPS)</span><span lang="en">Docker Compose: PostgreSQL + .NET API + Caddy (automatic HTTPS)</span></li>
+          <li><span lang="sr"><strong>GitHub Actions</strong>: build i testovi → ARM image-i na ghcr.io → deploy preko SSH-a, uz automatski povratak na prethodnu verziju ako nova ne radi</span><span lang="en"><strong>GitHub Actions</strong>: build and tests → ARM images pushed to ghcr.io → SSH deploy with automatic rollback if the new version fails</span></li>
+          <li><span lang="sr">Noćni backup baze mejlom, nadzor saobraćaja da server ostane besplatan</span><span lang="en">Nightly database backups by email, traffic guard to keep the server within the free tier</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="more">
+      <span lang="sr">Takođe: JWT prijava, potvrda mejla, rate limiting, rad bez naloga (gost) sa uvozom podataka pri registraciji, štampa rasporeda, admin metrika.</span>
+      <span lang="en">Also: JWT auth, email confirmation, rate limiting, guest mode with data import on sign-up, printable schedule, admin metrics.</span>
+    </p>
+    <ul class="tags">
+      <li>C#</li><li>ASP.NET Core 8</li><li>EF Core</li><li>PostgreSQL</li><li>React</li><li>TypeScript</li><li>Docker</li><li>Terraform</li><li>GitHub Actions</li><li>Oracle Cloud</li><li>xUnit</li>
+    </ul>
+  </article>
+
+  <!-- Project 2: Studio business system -->
+  <article class="project">
+    <div class="project-head">
+      <div>
+        <h3><span lang="sr">Poslovni sistem za foto studio</span><span lang="en">Business System for a Photo Studio</span></h3>
+        <p class="sub">
+          <span lang="sr">Studio Šest i Invitado Weddings · pravi klijent, u svakodnevnoj upotrebi</span>
+          <span lang="en">Studio Šest &amp; Invitado Weddings · real client, used daily</span>
+        </p>
+      </div>
+      <div class="links">
+        <a href="https://studiosest.com/" target="_blank" rel="noopener">studiosest.com ↗</a>
+        <a href="https://invitadoweddings.com/" target="_blank" rel="noopener">invitadoweddings.com ↗</a>
+      </div>
+    </div>
+
+    <div class="shots">
+      <figure class="shot"><img src="img/magacin.png" alt="Magacin — screenshot" loading="lazy" onerror="this.parentElement.remove()"></figure>
+      <figure class="shot"><img src="img/kalendar.png" alt="Kalendar — screenshot" loading="lazy" onerror="this.parentElement.remove()"></figure>
+    </div>
+
+    <p>
+      <span lang="sr">Za foto studio sam napravio dva javna sajta i interni sistem na kome radi ceo tim: od štampe fotografija i stanja materijala, preko termina snimanja, do faktura i izveštaja za knjigovođu. Interni deo nije javan; <a href="#kontakt">demo na zahtev</a>.</span>
+      <span lang="en">For a photo studio I built two public websites and the internal system the whole team works in: from photo printing and stock tracking, through shoot scheduling, to invoices and reports for the accountant. The internal part is private; <a href="#kontakt">demo on request</a>.</span>
+    </p>
+
+    <div class="cols">
+      <div>
+        <h4><span lang="sr">Magacin i porudžbine</span><span lang="en">Inventory &amp; orders</span></h4>
+        <ul>
+          <li><span lang="sr">Papir se vodi u metrima, kertridži u broju slika; stanje se skida kad se porudžbina označi kao izrađena</span><span lang="en">Paper tracked in meters, ink cartridges in prints; stock is deducted when an order is marked as produced</span></li>
+          <li><span lang="sr">Nalozi sa ulogama (admin / radnik), istorija izmena, nazad/napred (undo/redo)</span><span lang="en">Role-based accounts (admin / staff), change history, undo/redo</span></li>
+          <li><span lang="sr">Upravljanje galerijama javnog sajta iz admin panela (slike se smanjuju u browseru pre slanja)</span><span lang="en">Public site galleries managed from the admin panel (images resized in the browser before upload)</span></li>
+        </ul>
+      </div>
+      <div>
+        <h4><span lang="sr">Fakture i automatizacija</span><span lang="en">Invoicing &amp; automation</span></h4>
+        <ul>
+          <li><span lang="sr">PDF fakture sa <strong>NBS IPS QR kodom</strong> za plaćanje — sopstveni PDF i QR generator, bez biblioteka</span><span lang="en">PDF invoices with an <strong>NBS IPS QR code</strong> for instant payment — custom PDF and QR generator, no libraries</span></li>
+          <li><span lang="sr">Automatski dnevni PDF izveštaj knjigovođi i noćni backup baze (cron)</span><span lang="en">Automatic daily PDF report to the accountant and nightly DB backups (cron)</span></li>
+          <li><span lang="sr">Kalendar termina: rokovi u radnim danima, ponavljajući događaji, obaveštenja zaduženima</span><span lang="en">Booking calendar: deadlines in working days, recurring events, notifications for assignees</span></li>
+          <li><span lang="sr">Javni sajt pokazuje slobodne datume; upit sa sajta automatski rezerviše datum „pod upitom“</span><span lang="en">The public site shows available dates; an inquiry from the site automatically marks the date as “pending”</span></li>
+        </ul>
+      </div>
+    </div>
+    <ul class="tags">
+      <li>PHP</li><li>MySQL</li><li>JavaScript</li><li>HTML/CSS</li><li>cPanel</li><li>Cron</li><li>SEO</li>
+    </ul>
+  </article>
+
+  <!-- Project 3: Devoteam -->
+  <article class="project">
+    <div class="project-head">
+      <div>
+        <h3>Devo Run App</h3>
+        <p class="sub">
+          <span lang="sr">Timski projekat · Devoteam praksa, jul 2026</span>
+          <span lang="en">Team project · Devoteam internship, July 2026</span>
+        </p>
+      </div>
+      <div class="links">
+        <a href="https://github.com/milospejic-devoteam/devo-run-app" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <p>
+      <span lang="sr">Aplikacija za prijave na trke sa preprekama (pojedinačno i timski, startni brojevi, kapacitet trke, admin panel). Radio sam u timu praktikanata kroz feature grane i pull request-ove; bio sam zadužen za <strong>frontend u Jinja2 šablonima</strong>.</span>
+      <span lang="en">An app for obstacle course race registrations (solo and team entries, bib numbers, race capacity, admin panel). I worked in a team of interns using feature branches and pull requests, and was responsible for the <strong>Jinja2 template frontend</strong>.</span>
+    </p>
+    <ul class="tags">
+      <li>Python</li><li>FastAPI</li><li>Jinja2</li><li>PostgreSQL</li><li>Docker</li><li>Cloud Build</li><li>Git / PR</li>
+    </ul>
+  </article>
+
+  <details class="smaller">
+    <summary><span lang="sr">Fakultetski projekti</span><span lang="en">University projects</span></summary>
+    <ul>
+      <li><b><span lang="sr">Centar za distribuciju energije</span><span lang="en">Energy distribution center</span></b> — C#, NUnit, Moq: <span lang="sr">slojevita arhitektura po SOLID principima, unit i integracioni testovi</span><span lang="en">layered architecture following SOLID, unit and integration tests</span></li>
+      <li><b><span lang="sr">Podaci solarnih panela</span><span lang="en">Solar panel data</span></b> — C#, WCF: <span lang="sr">streaming prenos podataka klijent–server, alarmi za anomalije</span><span lang="en">client–server data streaming, anomaly alarms</span></li>
+      <li><b><span lang="sr">Kupovina autobuskih karata</span><span lang="en">Bus ticket booking</span></b> — ASP.NET MVC, SQL: <span lang="sr">rezervacije, red vožnje, pristup po ulogama</span><span lang="en">reservations, timetables, role-based access</span></li>
+      <li><b><span lang="sr">Server za psihologa</span><span lang="en">Therapist server</span></b> — C#, sockets: <span lang="sr">višeklijentski server, odgovori u realnom vremenu</span><span lang="en">multi-client server with real-time responses</span></li>
+      <li><b><span lang="sr">Platforma za recepte</span><span lang="en">Recipe platform</span></b> — React, TypeScript: <span lang="sr">frontend za Python mikroservise, Docker</span><span lang="en">frontend for Python microservices, Docker</span></li>
+    </ul>
+  </details>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="iskustvo" class="wrap section">
+  <h2><span lang="sr">Iskustvo</span><span lang="en">Experience</span></h2>
+  <div class="timeline">
+    <div class="item">
+      <span class="when mono">Freelance</span>
+      <div>
+        <h3>Freelance web developer — Studio Šest, Invitado Weddings</h3>
+        <p><span lang="sr">Javni sajtovi i interni poslovni sistem (magacin, kalendar, fakture) za foto studio, od dogovora sa klijentom do održavanja.</span><span lang="en">Public websites and an internal business system (inventory, calendar, invoicing) for a photo studio, from client requirements to maintenance.</span></p>
+      </div>
+    </div>
+    <div class="item">
+      <span class="when mono">07/2026</span>
+      <div>
+        <h3><span lang="sr">Google Cloud &amp; DevOps praksa</span><span lang="en">Google Cloud &amp; DevOps Intern</span> — Devoteam</h3>
+        <p><span lang="sr">GCP labovi: virtuelne mašine, Docker image-i, Terraform, IAM po principu najmanjih privilegija. Timski projekat Devo Run App (frontend).</span><span lang="en">GCP labs: virtual machines, Docker images, Terraform, least-privilege IAM. Team project Devo Run App (frontend).</span></p>
+      </div>
+    </div>
+    <div class="item">
+      <span class="when mono">2023 — <span lang="sr">danas</span><span lang="en">present</span></span>
+      <div>
+        <h3><span lang="sr">Posao uz studije</span><span lang="en">Part-time work during studies</span></h3>
+        <p><span lang="sr">Kontrola kvaliteta u automobilskoj industriji (IQS), rad sa kupcima u smenama (OMV, Pepco).</span><span lang="en">Quality control in the automotive industry (IQS), customer-facing shift work (OMV, Pepco).</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="vestine" class="wrap section">
+  <h2><span lang="sr">Veštine</span><span lang="en">Skills</span></h2>
+  <div class="skills">
+    <div><h4>Backend</h4><p>C#, ASP.NET Core, Entity Framework, REST, WCF, PHP, Python (FastAPI)</p></div>
+    <div><h4>Frontend</h4><p>React, TypeScript, JavaScript, HTML/CSS, Jinja2, WPF</p></div>
+    <div><h4><span lang="sr">Baze</span><span lang="en">Databases</span></h4><p>PostgreSQL, SQL Server, MySQL</p></div>
+    <div><h4>DevOps &amp; Cloud</h4><p>Docker, Docker Compose, Terraform, GitHub Actions, Linux, Oracle Cloud, Google Cloud</p></div>
+    <div><h4><span lang="sr">Testiranje</span><span lang="en">Testing</span></h4><p>xUnit, NUnit, Moq</p></div>
+    <div><h4><span lang="sr">Ostalo</span><span lang="en">Other</span></h4><p>Git, Jira, C/C++, Arduino/ESP32, VHDL</p></div>
+  </div>
+  <p class="edu">
+    <span lang="sr"><b>Obrazovanje:</b> Fakultet tehničkih nauka, Novi Sad — Primenjeno softversko inženjerstvo (apsolvent) · Mitrovačka gimnazija, odeljenje za računarstvo<br><b>Jezici:</b> srpski (maternji), engleski (napredni)</span>
+    <span lang="en"><b>Education:</b> Faculty of Technical Sciences, Novi Sad — Applied Software Engineering (final year) · Mitrovačka Gymnasium, specialized IT class<br><b>Languages:</b> Serbian (native), English (advanced)</span>
+  </p>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="kontakt" class="wrap section contact">
+  <h2><span lang="sr">Kontakt</span><span lang="en">Contact</span></h2>
+  <p>
+    <span lang="sr">Tražim juniorsku poziciju ili praksu (.NET, React, full-stack, DevOps). Rado pokažem demo internog sistema ili prođem kroz kod.</span>
+    <span lang="en">I'm looking for a junior position or internship (.NET, React, full-stack, DevOps). Happy to demo the internal system or walk through the code.</span>
+  </p>
+  <div class="cta">
+    <a class="btn primary" href="mailto:20nikola01s@gmail.com">20nikola01s@gmail.com</a>
+    <a class="btn" href="cv/Nikola-Smoljanovic-CV.pdf" target="_blank" lang="sr">Preuzmi CV</a>
+    <a class="btn" href="cv/Nikola-Smoljanovic-CV-EN.pdf" target="_blank" lang="en">Download CV</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap footer">© 2026 Nikola Smoljanović · Sremska Mitrovica</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
